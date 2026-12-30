@@ -52,13 +52,25 @@ An open source editor is changed with one bounded transaction, preserving undo h
 
 GitHub Actions runs the checks, tests, and build on pull requests and pushes to `main`. Successful pushes to `main` also run release-please, using conventional commits to maintain a release PR with version bumps and a changelog. The initial release is `0.1.0`.
 
-Merging that PR creates a GitHub release. The workflow then checks out the exact tagged commit, verifies that the tag matches `manifest.json`, builds the plugin, and attaches `main.js` and `manifest.json`. Obsidian requires a plain version tag such as `0.1.0`, **not** `v0.1.0`. Release-please updates both `package.json` and `manifest.json`; nothing is published to npm.
+Merging that PR creates a GitHub release. The workflow then checks out the exact tagged commit, verifies that the tag matches `manifest.json`, builds the plugin, generates GitHub build-provenance attestations, and attaches `main.js` and `manifest.json`. Obsidian requires a plain version tag such as `0.1.0`, **not** `v0.1.0`. Release-please updates both `package.json` and `manifest.json`; nothing is published to npm.
 
 The workflow uses GitHub's built-in `GITHUB_TOKEN`; no App credentials or custom secrets are needed. In the repository's **Settings → Actions → General → Workflow permissions**, enable **Allow GitHub Actions to create and approve pull requests** so release-please can open its PRs.
 
 ### Checking a release PR
 
 Release-please PRs may show a CI run awaiting approval. Approve that run from the PR to check the release before merging. If no run is available, manually run the **CI** workflow against the release branch and leave `release_tag` empty. Merging the PR also runs CI on `main` before release-please creates the release.
+
+### Release attestations
+
+The release-build job uses `actions/attest` to attest the exact `main.js` and `manifest.json` files uploaded to the release. GitHub's built-in token and OIDC identity handle signing; no custom signing secrets are needed. Attestation permissions are scoped to that job, not pull-request builds.
+
+For a downloaded release asset, verify its provenance with:
+
+```sh
+gh attestation verify main.js --repo folke/obsidian-tidy-list
+```
+
+Automatic provenance records the workflow run's commit. Attestation is therefore generated only when that commit matches the checked-out release source. Historical rebuilds of a different commit skip attestation with a warning rather than attest the wrong source. Existing releases do not gain attestations just because the workflow changes; publish a new release through the updated workflow.
 
 ### Recovering a failed asset upload
 

@@ -2,6 +2,8 @@
 
 Sort tasks in your Markdown notes, with optional routing to existing headings. Tidy List edits the note itself; it does not create a separate task view.
 
+Requires **Obsidian 1.16.2 or newer**.
+
 ## Usage
 
 Enable **Tidy List** in Obsidian's Community plugins. Automatic tidying is **on by default**: after a Markdown file is modified and Obsidian updates its metadata, the plugin waits about 500 ms before tidying. This includes checkbox changes in Reading view. Simply opening a note or indexing the vault does not trigger a tidy, and enabling the plugin does not rewrite all your notes.

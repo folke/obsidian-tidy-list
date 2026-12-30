@@ -64,6 +64,10 @@ jobs:
           target-branch: main
 
   release-build:
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
     needs: release
     if: >-
       !cancelled() &&
@@ -105,6 +109,17 @@ jobs:
       - run: bun run lint
       - run: bun test
       - run: bun run build
+      - name: Attest the release assets
+        if: github.sha == steps.release-ref.outputs.sha
+        uses: actions/attest@v4
+        with:
+          subject-path: |
+            main.js
+            manifest.json
+      - name: Explain historical rebuild provenance
+        if: github.sha != steps.release-ref.outputs.sha
+        run: |
+          echo "::warning::This historical rebuild uses a different source commit from the workflow run. Automatic provenance is skipped to avoid attesting the wrong commit."
       - uses: actions/upload-artifact@v7
         with:
           name: tidy-list-release
