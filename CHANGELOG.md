@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.4](https://github.com/folke/obsidian-tidy-list/compare/0.1.3...0.1.4) (2026-12-30)
+
+
+### Bug Fixes
+
+* protect managed notes and reload synced settings ([b69c876](https://github.com/folke/obsidian-tidy-list/commit/b69c8768c4526f7eac3236a8a398ea073931f08e))
+
 ## [0.1.3](https://github.com/folke/obsidian-tidy-list/compare/0.1.2...0.1.3) (2026-12-30)
 
 
