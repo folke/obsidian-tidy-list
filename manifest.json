@@ -1,0 +1,9 @@
+{
+  "id": "tidy-list",
+  "name": "Tidy List",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Sort and group task lists directly in your Markdown notes.",
+  "author": "Folke Lemaitre",
+  "isDesktopOnly": false
+}

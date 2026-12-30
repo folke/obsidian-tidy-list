@@ -1,0 +1,358 @@
+{
+  "text": "---\ntags: movie\n---\n\n## Inbox\n\n- [>] A movie #Movie\n- [>] A nested tag #movie/sub\n- [>] Inline code `#movie`\n- [>] Escaped \\#movie\n- [>] A link [page](https://example.com/#movie)\n- [>] Untagged parent\n  - [>] Tagged child #movie\n- [>] Series #series #movie\n\n## Next Movie\n\n## Next Whatever\n",
+  "config": ["## Next Movie", "[>] #movie", "## Next Whatever", "[>]"],
+  "cache": {
+    "frontmatter": {
+      "tags": "movie"
+    },
+    "frontmatterLinks": [],
+    "frontmatterPosition": {
+      "end": {
+        "col": 3,
+        "line": 2,
+        "offset": 19
+      },
+      "start": {
+        "col": 0,
+        "line": 0,
+        "offset": 0
+      }
+    },
+    "headings": [
+      {
+        "heading": "Inbox",
+        "level": 2,
+        "position": {
+          "end": {
+            "col": 8,
+            "line": 4,
+            "offset": 29
+          },
+          "start": {
+            "col": 0,
+            "line": 4,
+            "offset": 21
+          }
+        }
+      },
+      {
+        "heading": "Next Movie",
+        "level": 2,
+        "position": {
+          "end": {
+            "col": 13,
+            "line": 15,
+            "offset": 271
+          },
+          "start": {
+            "col": 0,
+            "line": 15,
+            "offset": 258
+          }
+        }
+      },
+      {
+        "heading": "Next Whatever",
+        "level": 2,
+        "position": {
+          "end": {
+            "col": 16,
+            "line": 17,
+            "offset": 289
+          },
+          "start": {
+            "col": 0,
+            "line": 17,
+            "offset": 273
+          }
+        }
+      }
+    ],
+    "listItems": [
+      {
+        "parent": -6,
+        "position": {
+          "end": {
+            "col": 20,
+            "line": 6,
+            "offset": 51
+          },
+          "start": {
+            "col": 0,
+            "line": 6,
+            "offset": 31
+          }
+        },
+        "task": ">"
+      },
+      {
+        "parent": -6,
+        "position": {
+          "end": {
+            "col": 29,
+            "line": 7,
+            "offset": 81
+          },
+          "start": {
+            "col": 0,
+            "line": 7,
+            "offset": 52
+          }
+        },
+        "task": ">"
+      },
+      {
+        "parent": -6,
+        "position": {
+          "end": {
+            "col": 26,
+            "line": 8,
+            "offset": 108
+          },
+          "start": {
+            "col": 0,
+            "line": 8,
+            "offset": 82
+          }
+        },
+        "task": ">"
+      },
+      {
+        "parent": -6,
+        "position": {
+          "end": {
+            "col": 21,
+            "line": 9,
+            "offset": 130
+          },
+          "start": {
+            "col": 0,
+            "line": 9,
+            "offset": 109
+          }
+        },
+        "task": ">"
+      },
+      {
+        "parent": -6,
+        "position": {
+          "end": {
+            "col": 47,
+            "line": 10,
+            "offset": 178
+          },
+          "start": {
+            "col": 0,
+            "line": 10,
+            "offset": 131
+          }
+        },
+        "task": ">"
+      },
+      {
+        "parent": -6,
+        "position": {
+          "end": {
+            "col": 21,
+            "line": 11,
+            "offset": 200
+          },
+          "start": {
+            "col": 0,
+            "line": 11,
+            "offset": 179
+          }
+        },
+        "task": ">"
+      },
+      {
+        "parent": 11,
+        "position": {
+          "end": {
+            "col": 27,
+            "line": 12,
+            "offset": 228
+          },
+          "start": {
+            "col": 2,
+            "line": 12,
+            "offset": 203
+          }
+        },
+        "task": ">"
+      },
+      {
+        "parent": -6,
+        "position": {
+          "end": {
+            "col": 27,
+            "line": 13,
+            "offset": 256
+          },
+          "start": {
+            "col": 0,
+            "line": 13,
+            "offset": 229
+          }
+        },
+        "task": ">"
+      }
+    ],
+    "sections": [
+      {
+        "position": {
+          "end": {
+            "col": 3,
+            "line": 2,
+            "offset": 19
+          },
+          "start": {
+            "col": 0,
+            "line": 0,
+            "offset": 0
+          }
+        },
+        "type": "yaml"
+      },
+      {
+        "position": {
+          "end": {
+            "col": 8,
+            "line": 4,
+            "offset": 29
+          },
+          "start": {
+            "col": 0,
+            "line": 4,
+            "offset": 21
+          }
+        },
+        "type": "heading"
+      },
+      {
+        "position": {
+          "end": {
+            "col": 27,
+            "line": 13,
+            "offset": 256
+          },
+          "start": {
+            "col": 0,
+            "line": 6,
+            "offset": 31
+          }
+        },
+        "type": "list"
+      },
+      {
+        "position": {
+          "end": {
+            "col": 13,
+            "line": 15,
+            "offset": 271
+          },
+          "start": {
+            "col": 0,
+            "line": 15,
+            "offset": 258
+          }
+        },
+        "type": "heading"
+      },
+      {
+        "position": {
+          "end": {
+            "col": 16,
+            "line": 17,
+            "offset": 289
+          },
+          "start": {
+            "col": 0,
+            "line": 17,
+            "offset": 273
+          }
+        },
+        "type": "heading"
+      }
+    ],
+    "tags": [
+      {
+        "position": {
+          "end": {
+            "col": 20,
+            "line": 6,
+            "offset": 51
+          },
+          "start": {
+            "col": 14,
+            "line": 6,
+            "offset": 45
+          }
+        },
+        "tag": "#Movie"
+      },
+      {
+        "position": {
+          "end": {
+            "col": 29,
+            "line": 7,
+            "offset": 81
+          },
+          "start": {
+            "col": 19,
+            "line": 7,
+            "offset": 71
+          }
+        },
+        "tag": "#movie/sub"
+      },
+      {
+        "position": {
+          "end": {
+            "col": 27,
+            "line": 12,
+            "offset": 228
+          },
+          "start": {
+            "col": 21,
+            "line": 12,
+            "offset": 222
+          }
+        },
+        "tag": "#movie"
+      },
+      {
+        "position": {
+          "end": {
+            "col": 20,
+            "line": 13,
+            "offset": 249
+          },
+          "start": {
+            "col": 13,
+            "line": 13,
+            "offset": 242
+          }
+        },
+        "tag": "#series"
+      },
+      {
+        "position": {
+          "end": {
+            "col": 27,
+            "line": 13,
+            "offset": 256
+          },
+          "start": {
+            "col": 21,
+            "line": 13,
+            "offset": 250
+          }
+        },
+        "tag": "#movie"
+      }
+    ],
+    "v": 2
+  },
+  "output": "---\ntags: movie\n---\n\n## Inbox\n\n\n\n## Next Movie\n\n- [>] A movie #Movie\n- [>] Series #series #movie\n\n## Next Whatever\n\n- [>] A nested tag #movie/sub\n- [>] Inline code `#movie`\n- [>] Escaped \\#movie\n- [>] A link [page](https://example.com/#movie)\n- [>] Untagged parent\n  - [>] Tagged child #movie\n"
+}

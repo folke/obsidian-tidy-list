@@ -1,0 +1,369 @@
+{
+  "obsidianVersion": "1.16.2",
+  "listItems": [
+    {
+      "id": "parent-block",
+      "parent": -6,
+      "position": {
+        "end": {
+          "col": 38,
+          "line": 16,
+          "offset": 266
+        },
+        "start": {
+          "col": 0,
+          "line": 6,
+          "offset": 33
+        }
+      },
+      "task": ">"
+    },
+    {
+      "parent": -11,
+      "position": {
+        "end": {
+          "col": 23,
+          "line": 12,
+          "offset": 183
+        },
+        "start": {
+          "col": 2,
+          "line": 11,
+          "offset": 141
+        }
+      },
+      "task": "/"
+    },
+    {
+      "parent": 11,
+      "position": {
+        "end": {
+          "col": 20,
+          "line": 13,
+          "offset": 204
+        },
+        "start": {
+          "col": 4,
+          "line": 13,
+          "offset": 188
+        }
+      },
+      "task": "x"
+    },
+    {
+      "parent": -11,
+      "position": {
+        "end": {
+          "col": 21,
+          "line": 14,
+          "offset": 226
+        },
+        "start": {
+          "col": 2,
+          "line": 14,
+          "offset": 207
+        }
+      }
+    },
+    {
+      "parent": -6,
+      "position": {
+        "end": {
+          "col": 13,
+          "line": 17,
+          "offset": 280
+        },
+        "start": {
+          "col": 0,
+          "line": 17,
+          "offset": 267
+        }
+      },
+      "task": " "
+    },
+    {
+      "parent": -23,
+      "position": {
+        "end": {
+          "col": 26,
+          "line": 23,
+          "offset": 361
+        },
+        "start": {
+          "col": 0,
+          "line": 23,
+          "offset": 335
+        }
+      },
+      "task": " "
+    },
+    {
+      "id": "numbered-block",
+      "parent": -23,
+      "position": {
+        "end": {
+          "col": 43,
+          "line": 24,
+          "offset": 405
+        },
+        "start": {
+          "col": 0,
+          "line": 24,
+          "offset": 362
+        }
+      },
+      "task": "x"
+    },
+    {
+      "parent": -26,
+      "position": {
+        "end": {
+          "col": 25,
+          "line": 26,
+          "offset": 432
+        },
+        "start": {
+          "col": 0,
+          "line": 26,
+          "offset": 407
+        }
+      },
+      "task": " "
+    },
+    {
+      "parent": -26,
+      "position": {
+        "end": {
+          "col": 33,
+          "line": 27,
+          "offset": 466
+        },
+        "start": {
+          "col": 0,
+          "line": 27,
+          "offset": 433
+        }
+      },
+      "task": ">"
+    },
+    {
+      "parent": -29,
+      "position": {
+        "end": {
+          "col": 19,
+          "line": 29,
+          "offset": 487
+        },
+        "start": {
+          "col": 2,
+          "line": 29,
+          "offset": 470
+        }
+      },
+      "task": " "
+    }
+  ],
+  "headings": [
+    {
+      "heading": "Backlog",
+      "level": 2,
+      "position": {
+        "end": {
+          "col": 10,
+          "line": 4,
+          "offset": 31
+        },
+        "start": {
+          "col": 0,
+          "line": 4,
+          "offset": 21
+        }
+      }
+    },
+    {
+      "heading": "Next Up",
+      "level": 2,
+      "position": {
+        "end": {
+          "col": 10,
+          "line": 21,
+          "offset": 333
+        },
+        "start": {
+          "col": 0,
+          "line": 21,
+          "offset": 323
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "position": {
+        "end": {
+          "col": 3,
+          "line": 2,
+          "offset": 19
+        },
+        "start": {
+          "col": 0,
+          "line": 0,
+          "offset": 0
+        }
+      },
+      "type": "yaml"
+    },
+    {
+      "position": {
+        "end": {
+          "col": 10,
+          "line": 4,
+          "offset": 31
+        },
+        "start": {
+          "col": 0,
+          "line": 4,
+          "offset": 21
+        }
+      },
+      "type": "heading"
+    },
+    {
+      "position": {
+        "end": {
+          "col": 13,
+          "line": 17,
+          "offset": 280
+        },
+        "start": {
+          "col": 0,
+          "line": 6,
+          "offset": 33
+        }
+      },
+      "type": "list"
+    },
+    {
+      "position": {
+        "end": {
+          "col": 39,
+          "line": 19,
+          "offset": 321
+        },
+        "start": {
+          "col": 0,
+          "line": 19,
+          "offset": 282
+        }
+      },
+      "type": "paragraph"
+    },
+    {
+      "position": {
+        "end": {
+          "col": 10,
+          "line": 21,
+          "offset": 333
+        },
+        "start": {
+          "col": 0,
+          "line": 21,
+          "offset": 323
+        }
+      },
+      "type": "heading"
+    },
+    {
+      "position": {
+        "end": {
+          "col": 43,
+          "line": 24,
+          "offset": 405
+        },
+        "start": {
+          "col": 0,
+          "line": 23,
+          "offset": 335
+        }
+      },
+      "type": "list"
+    },
+    {
+      "position": {
+        "end": {
+          "col": 33,
+          "line": 27,
+          "offset": 466
+        },
+        "start": {
+          "col": 0,
+          "line": 26,
+          "offset": 407
+        }
+      },
+      "type": "list"
+    },
+    {
+      "position": {
+        "end": {
+          "col": 19,
+          "line": 29,
+          "offset": 487
+        },
+        "start": {
+          "col": 0,
+          "line": 29,
+          "offset": 468
+        }
+      },
+      "type": "blockquote"
+    },
+    {
+      "position": {
+        "end": {
+          "col": 3,
+          "line": 33,
+          "offset": 526
+        },
+        "start": {
+          "col": 0,
+          "line": 31,
+          "offset": 489
+        }
+      },
+      "type": "code"
+    }
+  ],
+  "blocks": {
+    "numbered-block": {
+      "id": "numbered-block",
+      "position": {
+        "end": {
+          "col": 43,
+          "line": 24,
+          "offset": 405
+        },
+        "start": {
+          "col": 0,
+          "line": 24,
+          "offset": 362
+        }
+      }
+    },
+    "parent-block": {
+      "id": "parent-block",
+      "position": {
+        "end": {
+          "col": 38,
+          "line": 16,
+          "offset": 266
+        },
+        "start": {
+          "col": 0,
+          "line": 6,
+          "offset": 33
+        }
+      }
+    }
+  }
+}

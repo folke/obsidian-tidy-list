@@ -1,0 +1,858 @@
+[
+  {
+    "cache": {
+      "listItems": [
+        {
+          "parent": -1,
+          "position": {
+            "end": {
+              "col": 11,
+              "line": 0,
+              "offset": 11
+            },
+            "start": {
+              "col": 0,
+              "line": 0,
+              "offset": 0
+            }
+          },
+          "task": "x"
+        },
+        {
+          "parent": -1,
+          "position": {
+            "end": {
+              "col": 13,
+              "line": 1,
+              "offset": 25
+            },
+            "start": {
+              "col": 0,
+              "line": 1,
+              "offset": 12
+            }
+          },
+          "task": " "
+        }
+      ],
+      "sections": [
+        {
+          "position": {
+            "end": {
+              "col": 13,
+              "line": 1,
+              "offset": 25
+            },
+            "start": {
+              "col": 0,
+              "line": 0,
+              "offset": 0
+            }
+          },
+          "type": "list"
+        }
+      ],
+      "v": 2
+    },
+    "name": "One space siblings",
+    "text": "- [x] First\n - [ ] Second\n"
+  },
+  {
+    "cache": {
+      "listItems": [
+        {
+          "parent": -1,
+          "position": {
+            "end": {
+              "col": 12,
+              "line": 0,
+              "offset": 12
+            },
+            "start": {
+              "col": 0,
+              "line": 0,
+              "offset": 0
+            }
+          },
+          "task": "x"
+        },
+        {
+          "parent": 0,
+          "position": {
+            "end": {
+              "col": 12,
+              "line": 1,
+              "offset": 25
+            },
+            "start": {
+              "col": 2,
+              "line": 1,
+              "offset": 15
+            }
+          },
+          "task": "x"
+        },
+        {
+          "parent": 0,
+          "position": {
+            "end": {
+              "col": 12,
+              "line": 2,
+              "offset": 38
+            },
+            "start": {
+              "col": 2,
+              "line": 2,
+              "offset": 28
+            }
+          },
+          "task": " "
+        },
+        {
+          "parent": -1,
+          "position": {
+            "end": {
+              "col": 13,
+              "line": 3,
+              "offset": 52
+            },
+            "start": {
+              "col": 0,
+              "line": 3,
+              "offset": 39
+            }
+          },
+          "task": " "
+        }
+      ],
+      "sections": [
+        {
+          "position": {
+            "end": {
+              "col": 13,
+              "line": 3,
+              "offset": 52
+            },
+            "start": {
+              "col": 0,
+              "line": 0,
+              "offset": 0
+            }
+          },
+          "type": "list"
+        }
+      ],
+      "v": 2
+    },
+    "name": "Two space children",
+    "text": "- [x] Parent\n  - [x] Done\n  - [ ] Open\n- [ ] Sibling\n"
+  },
+  {
+    "cache": {
+      "listItems": [
+        {
+          "parent": -1,
+          "position": {
+            "end": {
+              "col": 14,
+              "line": 0,
+              "offset": 14
+            },
+            "start": {
+              "col": 0,
+              "line": 0,
+              "offset": 0
+            }
+          },
+          "task": "x"
+        },
+        {
+          "parent": -1,
+          "position": {
+            "end": {
+              "col": 15,
+              "line": 1,
+              "offset": 30
+            },
+            "start": {
+              "col": 0,
+              "line": 1,
+              "offset": 15
+            }
+          },
+          "task": " "
+        },
+        {
+          "parent": 1,
+          "position": {
+            "end": {
+              "col": 20,
+              "line": 2,
+              "offset": 51
+            },
+            "start": {
+              "col": 4,
+              "line": 2,
+              "offset": 35
+            }
+          },
+          "task": "x"
+        },
+        {
+          "parent": 1,
+          "position": {
+            "end": {
+              "col": 20,
+              "line": 3,
+              "offset": 72
+            },
+            "start": {
+              "col": 4,
+              "line": 3,
+              "offset": 56
+            }
+          },
+          "task": " "
+        }
+      ],
+      "sections": [
+        {
+          "position": {
+            "end": {
+              "col": 14,
+              "line": 0,
+              "offset": 14
+            },
+            "start": {
+              "col": 0,
+              "line": 0,
+              "offset": 0
+            }
+          },
+          "type": "list"
+        },
+        {
+          "position": {
+            "end": {
+              "col": 20,
+              "line": 3,
+              "offset": 72
+            },
+            "start": {
+              "col": 0,
+              "line": 1,
+              "offset": 15
+            }
+          },
+          "type": "list"
+        }
+      ],
+      "v": 2
+    },
+    "name": "Wide numbered marker",
+    "text": "10. [x] Parent\n  - [ ] Sibling\n    - [x] Child done\n    - [ ] Child open\n"
+  },
+  {
+    "cache": {
+      "listItems": [
+        {
+          "parent": -1,
+          "position": {
+            "end": {
+              "col": 24,
+              "line": 8,
+              "offset": 138
+            },
+            "start": {
+              "col": 0,
+              "line": 0,
+              "offset": 0
+            }
+          },
+          "task": "x"
+        },
+        {
+          "parent": -3,
+          "position": {
+            "end": {
+              "col": 18,
+              "line": 3,
+              "offset": 41
+            },
+            "start": {
+              "col": 2,
+              "line": 3,
+              "offset": 25
+            }
+          },
+          "task": "x"
+        },
+        {
+          "parent": 3,
+          "position": {
+            "end": {
+              "col": 25,
+              "line": 4,
+              "offset": 67
+            },
+            "start": {
+              "col": 4,
+              "line": 4,
+              "offset": 46
+            }
+          },
+          "task": "x"
+        },
+        {
+          "parent": 3,
+          "position": {
+            "end": {
+              "col": 25,
+              "line": 5,
+              "offset": 93
+            },
+            "start": {
+              "col": 4,
+              "line": 5,
+              "offset": 72
+            }
+          },
+          "task": " "
+        },
+        {
+          "parent": -3,
+          "position": {
+            "end": {
+              "col": 18,
+              "line": 6,
+              "offset": 112
+            },
+            "start": {
+              "col": 2,
+              "line": 6,
+              "offset": 96
+            }
+          },
+          "task": " "
+        },
+        {
+          "parent": -1,
+          "position": {
+            "end": {
+              "col": 15,
+              "line": 9,
+              "offset": 154
+            },
+            "start": {
+              "col": 0,
+              "line": 9,
+              "offset": 139
+            }
+          },
+          "task": " "
+        }
+      ],
+      "sections": [
+        {
+          "position": {
+            "end": {
+              "col": 15,
+              "line": 9,
+              "offset": 154
+            },
+            "start": {
+              "col": 0,
+              "line": 0,
+              "offset": 0
+            }
+          },
+          "type": "list"
+        }
+      ],
+      "v": 2
+    },
+    "name": "Loose nested list",
+    "text": "- [x] Parent\n  Notes.\n\n  - [x] Child done\n    - [x] Grandchild done\n    - [ ] Grandchild open\n  - [ ] Child open\n\n  Parent trailing notes.\n- [ ] Root open\n"
+  },
+  {
+    "cache": {
+      "listItems": [
+        {
+          "parent": -1,
+          "position": {
+            "end": {
+              "col": 21,
+              "line": 4,
+              "offset": 65
+            },
+            "start": {
+              "col": 0,
+              "line": 0,
+              "offset": 0
+            }
+          },
+          "task": " "
+        },
+        {
+          "parent": -1,
+          "position": {
+            "end": {
+              "col": 14,
+              "line": 1,
+              "offset": 27
+            },
+            "start": {
+              "col": 2,
+              "line": 1,
+              "offset": 15
+            }
+          },
+          "task": "x"
+        },
+        {
+          "parent": -1,
+          "position": {
+            "end": {
+              "col": 14,
+              "line": 2,
+              "offset": 42
+            },
+            "start": {
+              "col": 2,
+              "line": 2,
+              "offset": 30
+            }
+          },
+          "task": " "
+        },
+        {
+          "parent": 0,
+          "position": {
+            "end": {
+              "col": 14,
+              "line": 6,
+              "offset": 81
+            },
+            "start": {
+              "col": 2,
+              "line": 6,
+              "offset": 69
+            }
+          },
+          "task": "x"
+        },
+        {
+          "parent": 0,
+          "position": {
+            "end": {
+              "col": 14,
+              "line": 7,
+              "offset": 96
+            },
+            "start": {
+              "col": 2,
+              "line": 7,
+              "offset": 84
+            }
+          },
+          "task": " "
+        },
+        {
+          "parent": -1,
+          "position": {
+            "end": {
+              "col": 13,
+              "line": 8,
+              "offset": 110
+            },
+            "start": {
+              "col": 0,
+              "line": 8,
+              "offset": 97
+            }
+          },
+          "task": " "
+        }
+      ],
+      "sections": [
+        {
+          "position": {
+            "end": {
+              "col": 13,
+              "line": 8,
+              "offset": 110
+            },
+            "start": {
+              "col": 0,
+              "line": 0,
+              "offset": 0
+            }
+          },
+          "type": "list"
+        }
+      ],
+      "v": 2
+    },
+    "name": "Two separate nested lists",
+    "text": "- [ ] Parent\n  - [x] Done A\n  - [ ] Open A\n\n  A parent paragraph.\n\n  - [x] Done B\n  - [ ] Open B\n- [ ] Sibling\n"
+  },
+  {
+    "cache": {
+      "listItems": [
+        {
+          "parent": -1,
+          "position": {
+            "end": {
+              "col": 7,
+              "line": 0,
+              "offset": 7
+            },
+            "start": {
+              "col": 0,
+              "line": 0,
+              "offset": 0
+            }
+          },
+          "task": "x"
+        },
+        {
+          "parent": -1,
+          "position": {
+            "end": {
+              "col": 8,
+              "line": 1,
+              "offset": 16
+            },
+            "start": {
+              "col": 0,
+              "line": 1,
+              "offset": 8
+            }
+          },
+          "task": "x"
+        },
+        {
+          "parent": 1,
+          "position": {
+            "end": {
+              "col": 16,
+              "line": 2,
+              "offset": 33
+            },
+            "start": {
+              "col": 3,
+              "line": 2,
+              "offset": 20
+            }
+          },
+          "task": " "
+        },
+        {
+          "parent": -1,
+          "position": {
+            "end": {
+              "col": 9,
+              "line": 3,
+              "offset": 43
+            },
+            "start": {
+              "col": 0,
+              "line": 3,
+              "offset": 34
+            }
+          },
+          "task": " "
+        }
+      ],
+      "sections": [
+        {
+          "position": {
+            "end": {
+              "col": 9,
+              "line": 3,
+              "offset": 43
+            },
+            "start": {
+              "col": 0,
+              "line": 0,
+              "offset": 0
+            }
+          },
+          "type": "list"
+        }
+      ],
+      "v": 2
+    },
+    "name": "Variable indent siblings",
+    "text": "- [x] A\n - [x] B\n   - [ ] B child\n  - [ ] C\n"
+  },
+  {
+    "cache": {
+      "listItems": [
+        {
+          "parent": -1,
+          "position": {
+            "end": {
+              "col": 12,
+              "line": 0,
+              "offset": 12
+            },
+            "start": {
+              "col": 0,
+              "line": 0,
+              "offset": 0
+            }
+          },
+          "task": "x"
+        },
+        {
+          "parent": 0,
+          "position": {
+            "end": {
+              "col": 17,
+              "line": 1,
+              "offset": 30
+            },
+            "start": {
+              "col": 1,
+              "line": 1,
+              "offset": 14
+            }
+          },
+          "task": "x"
+        },
+        {
+          "parent": 0,
+          "position": {
+            "end": {
+              "col": 17,
+              "line": 2,
+              "offset": 48
+            },
+            "start": {
+              "col": 1,
+              "line": 2,
+              "offset": 32
+            }
+          },
+          "task": " "
+        },
+        {
+          "parent": -1,
+          "position": {
+            "end": {
+              "col": 18,
+              "line": 3,
+              "offset": 67
+            },
+            "start": {
+              "col": 0,
+              "line": 3,
+              "offset": 49
+            }
+          },
+          "task": " "
+        }
+      ],
+      "sections": [
+        {
+          "position": {
+            "end": {
+              "col": 18,
+              "line": 3,
+              "offset": 67
+            },
+            "start": {
+              "col": 0,
+              "line": 0,
+              "offset": 0
+            }
+          },
+          "type": "list"
+        }
+      ],
+      "v": 2
+    },
+    "name": "Tabs",
+    "text": "- [x] Parent\n\t- [x] Done child\n\t- [ ] Open child\n- [ ] Open sibling\n"
+  },
+  {
+    "cache": {
+      "listItems": [
+        {
+          "parent": -1,
+          "position": {
+            "end": {
+              "col": 12,
+              "line": 0,
+              "offset": 12
+            },
+            "start": {
+              "col": 0,
+              "line": 0,
+              "offset": 0
+            }
+          },
+          "task": "x"
+        },
+        {
+          "parent": 0,
+          "position": {
+            "end": {
+              "col": 18,
+              "line": 1,
+              "offset": 31
+            },
+            "start": {
+              "col": 2,
+              "line": 1,
+              "offset": 15
+            }
+          },
+          "task": "x"
+        },
+        {
+          "parent": 0,
+          "position": {
+            "end": {
+              "col": 18,
+              "line": 2,
+              "offset": 50
+            },
+            "start": {
+              "col": 2,
+              "line": 2,
+              "offset": 34
+            }
+          },
+          "task": " "
+        }
+      ],
+      "sections": [
+        {
+          "position": {
+            "end": {
+              "col": 18,
+              "line": 2,
+              "offset": 50
+            },
+            "start": {
+              "col": 0,
+              "line": 0,
+              "offset": 0
+            }
+          },
+          "type": "list"
+        }
+      ],
+      "v": 2
+    },
+    "name": "Parent at line zero",
+    "text": "- [x] Parent\n  - [x] Done child\n  - [ ] Open child\n"
+  },
+  {
+    "cache": {
+      "listItems": [
+        {
+          "parent": -1,
+          "position": {
+            "end": {
+              "col": 15,
+              "line": 0,
+              "offset": 15
+            },
+            "start": {
+              "col": 0,
+              "line": 0,
+              "offset": 0
+            }
+          },
+          "task": "x"
+        },
+        {
+          "parent": -1,
+          "position": {
+            "end": {
+              "col": 16,
+              "line": 1,
+              "offset": 32
+            },
+            "start": {
+              "col": 0,
+              "line": 1,
+              "offset": 16
+            }
+          },
+          "task": " "
+        },
+        {
+          "parent": -3,
+          "position": {
+            "end": {
+              "col": 15,
+              "line": 3,
+              "offset": 49
+            },
+            "start": {
+              "col": 0,
+              "line": 3,
+              "offset": 34
+            }
+          },
+          "task": "x"
+        },
+        {
+          "parent": -3,
+          "position": {
+            "end": {
+              "col": 16,
+              "line": 4,
+              "offset": 66
+            },
+            "start": {
+              "col": 0,
+              "line": 4,
+              "offset": 50
+            }
+          },
+          "task": " "
+        }
+      ],
+      "sections": [
+        {
+          "position": {
+            "end": {
+              "col": 16,
+              "line": 1,
+              "offset": 32
+            },
+            "start": {
+              "col": 0,
+              "line": 0,
+              "offset": 0
+            }
+          },
+          "type": "list"
+        },
+        {
+          "position": {
+            "end": {
+              "col": 16,
+              "line": 4,
+              "offset": 66
+            },
+            "start": {
+              "col": 0,
+              "line": 3,
+              "offset": 34
+            }
+          },
+          "type": "list"
+        }
+      ],
+      "v": 2
+    },
+    "name": "Different bullet lists",
+    "text": "- [x] Done dash\n - [ ] Open dash\n\n* [x] Done star\n * [ ] Open star\n"
+  }
+]
