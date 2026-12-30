@@ -1,5 +1,5 @@
-import { MarkdownView, Notice, Plugin, PluginSettingTab, Setting, TFile } from "obsidian"
-import type { CachedMetadata, Editor } from "obsidian"
+import { MarkdownView, Notice, Plugin, PluginSettingTab, TFile } from "obsidian"
+import type { CachedMetadata, Editor, SettingDefinitionItem } from "obsidian"
 
 import { DEFAULT_ORDER, parseOrder } from "./config.ts"
 import type { Rules } from "./config.ts"
@@ -291,46 +291,55 @@ class TidyListSettings extends PluginSettingTab {
     super(plugin.app, plugin)
   }
 
-  override display(): void {
-    this.containerEl.empty()
-    new Setting(this.containerEl)
-      .setName("Automatic tidying")
-      .setDesc("Tidy after edits. A note's tidy-list-auto property can override this setting.")
-      .addToggle((toggle) =>
-        toggle.setValue(this.plugin.settings.automatic).onChange(async (value) => {
-          this.plugin.settings.automatic = value
-          await this.plugin.saveData(this.plugin.settings)
-        })
-      )
-    const orderSetting = new Setting(this.containerEl)
-      .setName("Order and destinations")
-      .setDesc(
-        "One checkbox rule (e.g. [ ] #movie) or heading per line. First match wins; headings route the rules below them."
-      )
-    orderSetting.addTextArea((input) => {
-      input.inputEl.rows = 10
-      input.inputEl.cols = 36
-      input.setValue(this.plugin.settings.order.join("\n"))
-      input.onChange(async (value) => {
-        const order = value
-          .split(/\r?\n/u)
-          .map((line) => line.trim())
-          .filter(Boolean)
-        try {
-          parseOrder(order)
-          input.inputEl.setCustomValidity("")
-          orderSetting.setDesc(
-            "One checkbox rule (e.g. [ ] #movie) or heading per line. First match wins; headings route the rules below them."
-          )
-        } catch (error) {
-          const message = errorMessage(error)
-          input.inputEl.setCustomValidity(message)
-          orderSetting.setDesc(`Not saved: ${message}`)
-          return
-        }
-        this.plugin.settings.order = order
-        await this.plugin.saveData(this.plugin.settings)
-      })
-    })
+  override getSettingDefinitions(): SettingDefinitionItem[] {
+    return [
+      {
+        aliases: ["automatic sorting", "auto-sort"],
+        control: { defaultValue: true, key: "automatic", type: "toggle" },
+        desc: "Tidy after edits. A note's tidy-list-auto property can override this setting.",
+        name: "Automatic tidying",
+      },
+      {
+        aliases: ["sorting", "grouping", "tags", "sections", "checkboxes"],
+        control: {
+          defaultValue: DEFAULT_ORDER.join("\n"),
+          key: "order",
+          rows: 10,
+          type: "textarea",
+          validate: (value) => {
+            try {
+              this.orderFromText(value)
+            } catch (error) {
+              return errorMessage(error)
+            }
+          },
+        },
+        desc: "One checkbox rule (e.g. [ ] #movie) or heading per line. First match wins; headings route the rules below them.",
+        name: "Order and destinations",
+      },
+    ]
+  }
+
+  override getControlValue(key: string): unknown {
+    return key === "order" ? this.plugin.settings.order.join("\n") : super.getControlValue(key)
+  }
+
+  override async setControlValue(key: string, value: unknown): Promise<void> {
+    if (key !== "order") {
+      await super.setControlValue(key, value)
+      return
+    }
+    if (typeof value !== "string") throw new Error("Order must be text.")
+    this.plugin.settings.order = this.orderFromText(value)
+    await this.plugin.saveData(this.plugin.settings)
+  }
+
+  private orderFromText(value: string): string[] {
+    const order = value
+      .split(/\r?\n/u)
+      .map((line) => line.trim())
+      .filter(Boolean)
+    parseOrder(order)
+    return order
   }
 }

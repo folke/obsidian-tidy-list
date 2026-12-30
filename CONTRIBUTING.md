@@ -32,7 +32,7 @@ After rebuilding, toggle the plugin off/on to reload it. Watch mode rebuilds the
 
 - `src/config.ts` parses the ordered rules and adds implicit untagged fallbacks.
 - `src/tidy.ts` sorts and routes original source blocks, tracks source identity for cursor mapping, and validates source preservation.
-- `src/main.ts` integrates with Obsidian, manages snapshots and settings, and applies edits.
+- `src/main.ts` integrates with Obsidian, manages snapshots and settings, and applies edits. The settings tab uses `getSettingDefinitions()` for native rendering and search indexing. Control value overrides expose the stored rule array as textarea text; validation runs before saving, and persisted settings keep their existing array format.
 
 The sorting engine is independent of Obsidian runtime code and consumes metadata from the matching Markdown snapshot. Tests use `bun:test`. Real Obsidian metadata captures live in [`tests/fixtures/obsidian`](tests/fixtures/obsidian/README.md); the synthetic helper in `tests/helpers.ts` is deliberately limited and is not a Markdown parser.
 
