@@ -853,7 +853,7 @@
         ],
         "v": 2
       },
-      "output": "## Movies\n\n- [ ] Movie\n- [ ] Reopened movie\n\n### Completed\n\n\n\n## Shows\n\n- [ ] Show\n- [ ] Reopened show\n\n### Completed\n\n\n"
+      "output": "## Movies\n\n- [ ] Reopened movie\n- [ ] Movie\n\n### Completed\n\n\n\n## Shows\n\n- [ ] Reopened show\n- [ ] Show\n\n### Completed\n\n\n"
     },
     {
       "name": "Unknown",

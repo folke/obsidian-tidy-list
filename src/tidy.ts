@@ -431,6 +431,7 @@ export function tidyWithMapping(
     headings.some((heading) => configured(heading) && within(list, heading))
   const originalItems = new Map(lists.map((list) => [list, [...list.items]]))
   const incoming = new Map<Heading, Item[]>()
+  const arrivals = new Map<List, Item[]>()
 
   // Route only original root items. Nested lists are handled exclusively by rendering.
   for (const list of lists) {
@@ -466,19 +467,26 @@ export function tidyWithMapping(
             candidate.acceptsTasks &&
             !containedInDestination(candidate) &&
             scopeAt(headings, candidate.start, source.level) === scope &&
-            candidate.items.some((candidateItem) => candidateItem.symbol !== undefined)
+            (candidate.items.some((candidateItem) => candidateItem.symbol !== undefined) ||
+              arrivals.has(candidate))
         )
         if (!targetList) continue
       }
       list.items = list.items.filter((candidate) => candidate !== item)
-      if (targetList) targetList.items.push(item)
-      else if (targetHeading) {
+      if (targetList) {
+        const pending = arrivals.get(targetList) ?? []
+        pending.push(item)
+        arrivals.set(targetList, pending)
+      } else if (targetHeading) {
         const pending = incoming.get(targetHeading) ?? []
         pending.push(item)
         incoming.set(targetHeading, pending)
       }
     }
   }
+
+  // Prepend once per destination so source order is preserved within each batch.
+  for (const [list, items] of arrivals) list.items = [...items, ...list.items]
 
   const renderItem = (item: Item, depth = 1): Piece[] => {
     const pieces = sourcePieces(text, item.start, item.end, depth)

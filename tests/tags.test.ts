@@ -87,7 +87,7 @@ describe("tagged destinations", () => {
     const source =
       "## Todo\n- [ ] ordinary\n- [ ] movie #movie\n- [ ] urgent movie #urgent #movie\n## Watch\n- [ ] existing #movie\n## Inbox\n- [ ] existing inbox\n"
     const expected =
-      "## Todo\n\n## Watch\n- [ ] urgent movie #urgent #movie\n- [ ] existing #movie\n- [ ] movie #movie\n## Inbox\n- [ ] existing inbox\n- [ ] ordinary\n"
+      "## Todo\n\n## Watch\n- [ ] urgent movie #urgent #movie\n- [ ] movie #movie\n- [ ] existing #movie\n## Inbox\n- [ ] ordinary\n- [ ] existing inbox\n"
     expect(run(source, order)).toBe(expected)
     expect(run(expected, order)).toBe(expected)
   })
@@ -96,7 +96,7 @@ describe("tagged destinations", () => {
     const source =
       "## Todo\n- [ ] ordinary\n- [ ] movie #movie\n- [ ] book #book\n## Watch\n- [ ] watched #movie\n## Read\n- [ ] reading #book\n"
     expect(run(source, ["## Watch", "[ ] #movie", "## Read", "[ ] #book"])).toBe(
-      "## Todo\n\n## Watch\n- [ ] watched #movie\n- [ ] movie #movie\n## Read\n- [ ] reading #book\n- [ ] book #book\n- [ ] ordinary\n"
+      "## Todo\n\n## Watch\n- [ ] movie #movie\n- [ ] watched #movie\n## Read\n- [ ] book #book\n- [ ] reading #book\n- [ ] ordinary\n"
     )
   })
 
@@ -104,7 +104,7 @@ describe("tagged destinations", () => {
     const source =
       "## Todo\n- [ ] both #movie #urgent\n## Watch\n- [ ] existing #movie\n## Urgent\n- [ ] existing urgent #urgent\n"
     expect(run(source, ["## Watch", "[ ] #movie", "## Urgent", "[ ] #urgent"])).toBe(
-      "## Todo\n\n## Watch\n- [ ] existing #movie\n- [ ] both #movie #urgent\n## Urgent\n- [ ] existing urgent #urgent\n"
+      "## Todo\n\n## Watch\n- [ ] both #movie #urgent\n- [ ] existing #movie\n## Urgent\n- [ ] existing urgent #urgent\n"
     )
   })
 

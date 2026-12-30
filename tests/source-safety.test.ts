@@ -80,15 +80,15 @@ describe("captured bare-marker source safety", () => {
   test("routes b to Done without losing the middle bare bullet or its note", () => {
     const fixture = fixtures.find((entry) => entry.name === "Bare bullet in middle")!
     const result = tidyWithMapping(fixture.text, fixture.cache, routing)
-    expect(result.text).toBe("## Todo\n- [ ] a\n-\n  important note\n## Done\n- [x] z\n- [x] b\n")
+    expect(result.text).toBe("## Todo\n- [ ] a\n-\n  important note\n## Done\n- [x] b\n- [x] z\n")
     // Explicit source/target positions, including indentation and internal spaces.
     for (const [source, target, length] of [
       [0, 0, 7],
       [8, 8, 7],
       [16, 16, 18],
-      [35, 51, 7],
+      [35, 43, 7],
       [43, 35, 7],
-      [51, 43, 7],
+      [51, 51, 7],
     ]) {
       for (let offset = 0; offset < length!; offset++)
         expect(result.mapOffset(source! + offset)).toBe(target! + offset)

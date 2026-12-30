@@ -109,6 +109,7 @@ Routing is scoped by heading branch, not by a global title search:
 - A destination must match both heading level and title. For a `##` destination, matching is confined to the source task's enclosing `#` branch; deeper destinations use the nearest enclosing shallower heading.
 - The destination must be unique within that scope. Missing or ambiguous destinations leave the task in its source list; the plugin does not create missing headings.
 - A task already inside its destination section stays there. Otherwise, a routed task uses the destination's first direct list, or a new list within that existing heading if needed.
+- Newly routed tasks enter at the top of that list, then the normal rule, priority, and due-date sort applies. For equal sort keys, arrivals precede existing tasks and keep their source order. Existing tasks keep their relative order when their sort keys tie.
 - If a task inside a configured destination changes to a state with **no explicit destination**, it falls back to the first non-destination list containing a task in the same heading scope. If there is no such list, it stays where it is. This fallback does not search unrelated heading branches.
 
 ### Boundaries and nested tasks

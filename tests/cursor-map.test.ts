@@ -53,8 +53,8 @@ describe("source identity cursor mapping", () => {
       const originalSecond = source.indexOf("- [x] same", originalFirst + 1)
       const targetFirst = result.text.indexOf("- [x] same", targetSection)
       const targetSecond = result.text.indexOf("- [x] same", targetFirst + 1)
-      expectBlock(result, originalFirst, targetSecond, "- [x] same".length)
-      expectBlock(result, originalSecond, targetFirst, "- [x] same".length)
+      expectBlock(result, originalFirst, targetFirst, "- [x] same".length)
+      expectBlock(result, originalSecond, targetSecond, "- [x] same".length)
     }
   })
 

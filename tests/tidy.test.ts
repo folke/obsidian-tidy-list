@@ -89,7 +89,7 @@ describe("scoped section routing", () => {
     const source =
       "## Alpha\n### Todo\n- [x] alpha done\n- [ ] alpha open\n### Completed\n- [x] alpha existing\n## Beta\n### Todo\n- [x] beta done\n- [ ] beta open\n### Completed\n- [x] beta existing\n"
     expect(run(source, scopedOrder)).toBe(
-      "## Alpha\n### Todo\n- [ ] alpha open\n### Completed\n- [x] alpha existing\n- [x] alpha done\n## Beta\n### Todo\n- [ ] beta open\n### Completed\n- [x] beta existing\n- [x] beta done\n"
+      "## Alpha\n### Todo\n- [ ] alpha open\n### Completed\n- [x] alpha done\n- [x] alpha existing\n## Beta\n### Todo\n- [ ] beta open\n### Completed\n- [x] beta done\n- [x] beta existing\n"
     )
   })
 
@@ -120,7 +120,7 @@ describe("scoped section routing", () => {
     const source =
       "## Project\n### Todo\n- [ ] open parent\n  - [x] nested done\n- [x] completed parent\n  - [ ] nested open\n### Completed\n- [x] existing\n"
     expect(run(source, scopedOrder)).toBe(
-      "## Project\n### Todo\n- [ ] open parent\n  - [x] nested done\n### Completed\n- [x] existing\n- [x] completed parent\n  - [ ] nested open\n"
+      "## Project\n### Todo\n- [ ] open parent\n  - [x] nested done\n### Completed\n- [x] completed parent\n  - [ ] nested open\n- [x] existing\n"
     )
   })
 
@@ -128,7 +128,7 @@ describe("scoped section routing", () => {
     const source =
       "## Alpha\n### Todo\n- [ ] alpha\n## Beta\n### Notes\n- Plain note\n### Todo\n- [ ] beta first\n\nParagraph.\n\n- [ ] beta second\n### Completed\n- [ ] reopened\n- [x] still done\n"
     expect(run(source, scopedOrder)).toBe(
-      "## Alpha\n### Todo\n- [ ] alpha\n## Beta\n### Notes\n- Plain note\n### Todo\n- [ ] beta first\n- [ ] reopened\n\nParagraph.\n\n- [ ] beta second\n### Completed\n- [x] still done\n"
+      "## Alpha\n### Todo\n- [ ] alpha\n## Beta\n### Notes\n- Plain note\n### Todo\n- [ ] reopened\n- [ ] beta first\n\nParagraph.\n\n- [ ] beta second\n### Completed\n- [x] still done\n"
     )
   })
 
@@ -143,7 +143,7 @@ describe("scoped section routing", () => {
     const source =
       "## Project\n### Todo\n- [ ] ordinary\n### Inbox\n- [ ] existing\n### Completed\n- [ ] reopened\n- [x] done\n"
     expect(run(source, order)).toBe(
-      "## Project\n### Todo\n\n### Inbox\n- [ ] existing\n- [ ] ordinary\n- [ ] reopened\n### Completed\n- [x] done\n"
+      "## Project\n### Todo\n\n### Inbox\n- [ ] ordinary\n- [ ] reopened\n- [ ] existing\n### Completed\n- [x] done\n"
     )
   })
 
@@ -168,7 +168,7 @@ describe("scoped section routing", () => {
       "## Project\r\n### Todo\r\n- [x] done\r\n- [ ] open\r\n### Completed\r\n- [x] existing"
     const result = run(source, scopedOrder)
     expect(result).toBe(
-      "## Project\r\n### Todo\r\n- [ ] open\r\n### Completed\r\n- [x] existing\r\n- [x] done"
+      "## Project\r\n### Todo\r\n- [ ] open\r\n### Completed\r\n- [x] done\r\n- [x] existing"
     )
     expect(run(result, scopedOrder)).toBe(result)
   })
