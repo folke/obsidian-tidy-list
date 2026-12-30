@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/folke/obsidian-tidy-list/compare/0.1.1...0.1.2) (2026-12-30)
+
+
+### Bug Fixes
+
+* simplify build setup and remove lint dependency warnings ([c816a39](https://github.com/folke/obsidian-tidy-list/commit/c816a3957a330054d8a834f2bd408671ffc3d339))
+
 ## [0.1.1](https://github.com/folke/obsidian-tidy-list/compare/0.1.0...0.1.1) (2026-12-30)
 
 
