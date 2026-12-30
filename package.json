@@ -6,13 +6,16 @@
   "description": "Sort and group task lists directly in your Markdown notes.",
   "type": "module",
   "packageManager": "bun@1.5.0",
+  "workspaces": [
+    "tools/obsidian-lint"
+  ],
   "scripts": {
-    "bundle": "bun build src/main.ts --target=browser --format=cjs --external=obsidian --outfile=main.js",
+    "bundle": "bun tools/build.ts",
     "build": "bun run bundle --minify",
-    "dev": "bun run bundle --watch --sourcemap=inline",
     "check": "tsc --noEmit",
     "lint": "oxlint --deny-warnings",
     "lint:fix": "bun run lint --fix",
+    "lint:obsidian": "bun tools/obsidian-lint/node_modules/eslint/bin/eslint.js --config tools/obsidian-lint/eslint.config.mjs src manifest.json LICENSE --max-warnings 0",
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check .",
     "test": "bun test"

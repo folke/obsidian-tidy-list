@@ -1,0 +1,3 @@
+[install]
+# Keep the Obsidian ESLint plugin's TypeScript 6 peers separate from our TypeScript 7 compiler.
+linker = "isolated"

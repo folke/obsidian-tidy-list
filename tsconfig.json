@@ -15,5 +15,5 @@
     "noFallthroughCasesInSwitch": true,
     "forceConsistentCasingInFileNames": true
   },
-  "include": ["src", "tests", "oxlint.config.ts"]
+  "include": ["src", "tests", "tools/*.ts", "oxlint.config.ts"]
 }

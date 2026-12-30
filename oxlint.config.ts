@@ -102,5 +102,9 @@ export default defineConfig({
       files: ["tests/**/*.ts"],
       env: { bun: true, web: false },
     },
+    {
+      files: ["tools/**/*.{ts,mjs}"],
+      env: { bun: true, node: true, web: false },
+    },
   ],
 })
