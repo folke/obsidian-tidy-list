@@ -1,5 +1,35 @@
 export const DEFAULT_ORDER = ["[/]", "[ ]", "[x]", "[-]"]
 
+export interface Settings {
+  automatic: boolean
+  order: string[]
+}
+
+/** Ignore missing/invalid synced fields instead of resetting working preferences. */
+export function settingsFromData(value: unknown, current: Settings): Settings {
+  const next = { automatic: current.automatic, order: [...current.order] }
+  if (!value || typeof value !== "object" || Array.isArray(value)) return next
+  if ("automatic" in value && typeof value.automatic === "boolean") {
+    next.automatic = value.automatic
+  }
+  if ("order" in value) {
+    try {
+      parseOrder(value.order)
+      next.order = [...(value.order as string[])]
+    } catch {
+      // A malformed or partially synced rule list does not replace valid rules.
+    }
+  }
+  return next
+}
+
+export function isManagedNote(frontmatter?: Record<string, unknown>): boolean {
+  return (
+    !!frontmatter &&
+    ["kanban-plugin", "excalidraw-plugin"].some((key) => Object.hasOwn(frontmatter, key))
+  )
+}
+
 export interface Destination {
   level: number
   title: string

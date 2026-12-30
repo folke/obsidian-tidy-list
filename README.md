@@ -55,6 +55,8 @@ Each configured symbol always has an untagged fallback, which matches that symbo
 - An explicit bare rule such as `[ ]` keeps exactly the position and destination you give it. A bare rule before tagged rules intentionally shadows those later rules.
 - If there is no explicit bare rule anywhere for a symbol, an implicit bare rule is inserted immediately after that symbol's **last tagged rule**, inheriting that last rule's destination. Tagged-only configuration does not exclude other tasks with that checkbox symbol.
 
+Global settings changed through sync are picked up without reloading the plugin.
+
 ### Per-note settings
 
 The `tidy-list` property **replaces**, rather than extends, the global order. Quote the entries in YAML:
@@ -113,6 +115,8 @@ Routing is scoped by heading branch, not by a global title search:
 - If a task inside a configured destination changes to a state with **no explicit destination**, it falls back to the first non-destination list containing a task in the same heading scope. If there is no such list, it stays where it is. This fallback does not search unrelated heading branches.
 
 ### Boundaries and nested tasks
+
+Notes with `kanban-plugin` or `excalidraw-plugin` frontmatter are left untouched, including by the manual command. These are other plugins' data, even when stored as Markdown; a `tidy-list` property does not override this protection.
 
 Only configured checkbox states participate in sorting and routing. Plain list items and unknown checkbox states are boundaries: configured tasks sort in runs on either side rather than crossing them. Routing to an explicit destination is a separate operation and can move a configured top-level task out of its source list.
 

@@ -44,6 +44,10 @@ When fixing parsing or nesting bugs, confirm the metadata in real Obsidian and c
 
 Empty bullets, including a bare `-`, `+`, or `*` with no following space, remain plain-item boundaries with their continuation text intact. Before rebuilding a list, Tidy List checks that its source ranges do not overlap and account for all non-whitespace content; unsupported or incomplete lists are left untouched. A final source-span audit rejects the entire rewrite if it would duplicate original source spans or omit non-whitespace source characters. Intentional whitespace separator normalization is still allowed.
 
+Notes with `kanban-plugin` or `excalidraw-plugin` frontmatter are excluded before the sorting engine runs, including for manual commands. Keep this protection independent of the note's automatic-tidying and rule settings.
+
+Global settings reload through `onExternalSettingsChange()` without writing back to disk. Missing or invalid fields preserve their current values. Stale reads, reads completed after unload, and reads that would overwrite settings edited locally while awaiting sync are ignored; accepted changes refresh the searchable settings definitions.
+
 The normal edit path uses the text and metadata supplied together by Obsidian's `metadataCache.changed` event. Automatic tidying is armed by a file modification, not by metadata indexing alone.
 
 For an unchanged note whose metadata was cached before the plugin loaded, the manual command can bootstrap from Obsidian's existing cache. It checks cache identity, file timestamp and size, and whether a modification occurred during the read. Modified notes instead wait for paired metadata. If matching metadata is not ready, the command waits briefly and then asks you to retry rather than using offsets against different text.

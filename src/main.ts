@@ -1,14 +1,9 @@
 import { MarkdownView, Notice, Plugin, PluginSettingTab, TFile } from "obsidian"
 import type { CachedMetadata, Editor, SettingDefinitionItem } from "obsidian"
 
-import { DEFAULT_ORDER, parseOrder } from "./config.ts"
-import type { Rules } from "./config.ts"
+import { DEFAULT_ORDER, isManagedNote, parseOrder, settingsFromData } from "./config.ts"
+import type { Rules, Settings } from "./config.ts"
 import { tidyWithMapping } from "./tidy.ts"
-
-interface Settings {
-  automatic: boolean
-  order: string[]
-}
 
 interface Snapshot {
   cache: CachedMetadata
@@ -83,24 +78,14 @@ export default class TidyList extends Plugin {
   private timers = new Map<TFile, number>()
   private manual = new Map<TFile, ManualRequest>()
   private stopped = false
+  private settingsTab?: TidyListSettings
+  private settingsRequest = 0
 
   override async onload(): Promise<void> {
-    const saved: unknown = await this.loadData()
-    if (saved && typeof saved === "object") {
-      if ("automatic" in saved && typeof saved.automatic === "boolean") {
-        this.settings.automatic = saved.automatic
-      }
-      if ("order" in saved) {
-        try {
-          parseOrder(saved.order)
-          this.settings.order = [...(saved.order as string[])]
-        } catch {
-          // Invalid stored configuration falls back to the documented defaults.
-        }
-      }
-    }
+    this.settings = settingsFromData(await this.loadData(), this.settings)
 
-    this.addSettingTab(new TidyListSettings(this))
+    this.settingsTab = new TidyListSettings(this)
+    this.addSettingTab(this.settingsTab)
     this.addCommand({
       checkCallback: (checking) => {
         const view = this.app.workspace.getActiveViewOfType(MarkdownView)
@@ -157,6 +142,31 @@ export default class TidyList extends Plugin {
       this.timers.clear()
       this.manual.clear()
     })
+  }
+
+  async onExternalSettingsChange(): Promise<void> {
+    const request = ++this.settingsRequest
+    const before = { automatic: this.settings.automatic, order: [...this.settings.order] }
+    let saved: unknown
+    try {
+      saved = await this.loadData()
+    } catch {
+      // A settings file caught mid-sync should not reset the running plugin.
+      return
+    }
+    if (this.isStopped() || request !== this.settingsRequest || !this.sameSettings(before)) return
+    const next = settingsFromData(saved, this.settings)
+    if (this.sameSettings(next)) return
+    this.settings = next
+    this.settingsTab?.update()
+  }
+
+  private sameSettings(other: Settings): boolean {
+    return (
+      this.settings.automatic === other.automatic &&
+      this.settings.order.length === other.order.length &&
+      this.settings.order.every((entry, index) => entry === other.order[index])
+    )
   }
 
   private isStopped(): boolean {
@@ -250,6 +260,11 @@ export default class TidyList extends Plugin {
   private async run(file: TFile, snapshot: Snapshot, manual: boolean): Promise<void> {
     try {
       if (this.isStopped()) return
+      if (isManagedNote(snapshot.cache.frontmatter)) {
+        if (manual)
+          notify("Tidy List: this note is managed by Kanban or Excalidraw and is left untouched.")
+        return
+      }
       const rules = this.rulesFor(snapshot, manual)
       if (!rules) return
       const result = tidyWithMapping(snapshot.text, snapshot.cache, rules)
