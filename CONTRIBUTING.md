@@ -6,22 +6,17 @@ Use Bun 1.5.0, matching `packageManager` in `package.json` and the CI workflow. 
 
 ```sh
 bun install
-bun run bundle       # build main.js with an inline source map
+bun run dev          # rebuild main.js on edits, with an inline source map
 bun run build        # produce a minified main.js for release
 bun test             # Bun's native test runner
 bun run check        # type-check source and tests
 bun run lint         # strict oxlint, with tsrs for type-aware rules
-bun run lint:obsidian # Obsidian-specific ESLint checks
 bun run format:check # oxfmt (bun run format to apply fixes)
 ```
 
-The build outputs a CommonJS `main.js`. The build keeps `obsidian` and the shared CodeMirror/Lezer packages listed in `tools/build-config.ts` external, matching the official sample plugin's host-library list. This avoids bundling duplicate editor libraries without assuming every package in those scopes is supplied by Obsidian. Imports of Node.js built-ins, Electron, or Bun APIs fail the browser build, including transitive imports. Non-literal runtime module imports are rejected because they cannot be checked at build time. There is no dev server, watch mode, or npm publishing step.
+The build uses `esbuild.config.mjs`, following the official Obsidian sample plugin. `node esbuild.config.mjs production` produces a minified CommonJS `main.js`; without `production`, esbuild's native watch mode rebuilds with inline source maps. There is no custom build runner or watcher, dev server, or npm publishing step.
 
-### Obsidian lint checks
-
-`tools/obsidian-lint` is a private Bun workspace. A single root `bun install` installs it using the shared `bun.lock`. The root keeps TypeScript 7 and Oxlint/tsrs; the workspace uses ESLint, TypeScript 6, and `eslint-plugin-obsidianmd`, whose type-aware rules still require the older JavaScript compiler API. `bunfig.toml` selects Bun's isolated linker so the checker and its peers resolve TypeScript 6 instead of the root compiler. No lint dependencies are bundled into the plugin.
-
-Run `bun run lint:obsidian` from the repository root. It checks `src`, `manifest.json`, and `LICENSE`, using only the plugin's Obsidian-specific source rule presets plus manifest/license validation and UI sentence-case checks. General-purpose linting remains Oxlint's job. The dedicated lint tsconfig includes plugin source only; tests, fixtures, and tool configuration are not Obsidian runtime code. Both lint commands run in CI, with warnings treated as failures.
+Obsidian and its shared CodeMirror/Lezer libraries are external so we don't bundle duplicate editor libraries. Unlike the desktop-capable sample setup, Node.js built-ins and Electron are not externalized: the browser target catches accidental desktop-only imports instead of leaving them for the mobile runtime.
 
 ### Testing locally in Obsidian
 
@@ -30,10 +25,10 @@ Use a dedicated test vault. Copy `main.js` and `manifest.json` to `<vault>/.obsi
 ```sh
 mkdir -p /path/to/test-vault/.obsidian/plugins
 ln -s "$PWD" /path/to/test-vault/.obsidian/plugins/tidy-list
-bun run bundle
+bun run dev
 ```
 
-After editing, run `bun run bundle` again and toggle the plugin off/on to reload it. A symlink makes rebuilt files available to Obsidian, but does not rebuild or reload automatically.
+Watch mode rebuilds after edits; toggle the plugin off/on to reload the new code. A symlink makes rebuilt files available to Obsidian, but does not reload the plugin automatically.
 
 ## Implementation and tests
 

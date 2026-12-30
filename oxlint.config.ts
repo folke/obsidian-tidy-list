@@ -103,8 +103,8 @@ export default defineConfig({
       env: { bun: true, web: false },
     },
     {
-      files: ["tools/**/*.{ts,mjs}"],
-      env: { bun: true, node: true, web: false },
+      files: ["esbuild.config.mjs"],
+      env: { node: true, web: false },
     },
   ],
 })
