@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/folke/obsidian-tidy-list/compare/0.1.2...0.1.3) (2026-12-30)
+
+
+### Bug Fixes
+
+* prepend routed tasks while preserving stable sort order ([5ff0773](https://github.com/folke/obsidian-tidy-list/commit/5ff0773a03fdbe6804ef9f592756e08a2bfa6e46))
+
 ## [0.1.2](https://github.com/folke/obsidian-tidy-list/compare/0.1.1...0.1.2) (2026-12-30)
 
 
