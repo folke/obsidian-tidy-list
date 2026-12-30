@@ -58,7 +58,7 @@ The workflow uses GitHub's built-in `GITHUB_TOKEN`; no App credentials or custom
 
 ### Checking a release PR
 
-Release-please PRs created with `GITHUB_TOKEN` do not automatically trigger CI. To check one before merging, manually run the **CI** workflow against its release branch and leave `release_tag` empty. This is a manual dispatch, not approval of a pending workflow run. Merging the PR also runs CI on `main` before release-please creates the release.
+Release-please PRs may show a CI run awaiting approval. Approve that run from the PR to check the release before merging. If no run is available, manually run the **CI** workflow against the release branch and leave `release_tag` empty. Merging the PR also runs CI on `main` before release-please creates the release.
 
 ### Recovering a failed asset upload
 
