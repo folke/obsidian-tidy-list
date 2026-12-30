@@ -115,34 +115,59 @@ Only configured checkbox states participate in sorting and routing. Plain list i
 
 Numbered items (`1.` or `1)`) keep their original sequence and never route between sections. Their bulleted child lists still sort recursively; numbered child lists also keep their sequence. Routed tasks use bulleted lists, not existing numbered procedure lists.
 
-Nested tasks sort among their siblings, but **never route independently**. Nesting follows Obsidian's parsed parent links and list groups, rather than raw indentation. Where a parent link is missing, a containing cached source range can establish it; ambiguous lists are left untouched. A moved parent carries its child lists and continuation content with it. Code fences and quoted lists are not treated as ordinary task lists. A list containing same-line nesting, such as `- - [ ] task`, is left untouched: its items share source lines and cannot safely be moved as independent line-based blocks.
+Nested tasks sort among their siblings, but **never route independently**. Ambiguous lists are left untouched. A moved parent carries its child lists and continuation content with it. Code fences and quoted lists are not treated as ordinary task lists. A list containing same-line nesting, such as `- - [ ] task`, is left untouched: its items share source lines and cannot safely be moved as independent line-based blocks.
 
 ## Edit safety
 
-Empty bullets, including a bare `-`, `+`, or `*` with no following space, remain plain-item boundaries with their continuation text intact. Before rebuilding a list, Tidy List checks that its source ranges do not overlap and account for all non-whitespace content; unsupported or incomplete lists are left untouched. A final source-span audit rejects the entire rewrite if it would duplicate original source spans or omit non-whitespace source characters. Intentional whitespace separator normalization is still allowed.
+Tidy List moves whole task blocks, preserving their notes and subtasks. The cursor and selection follow moved text, and editor-based changes can be undone. If a list cannot be processed safely or the note changes before an edit is applied, the plugin skips the edit.
 
-The normal edit path uses the text and metadata supplied together by Obsidian's `metadataCache.changed` event. Automatic tidying is armed by a file modification, not by metadata indexing alone.
+Keep normal backups or version history: routing changes the Markdown file. Undo is available through the editor only when an editor transaction was used. Run **Tidy current note** to see errors that automatic tidying does not display.
 
-For an unchanged note whose metadata was cached before the plugin loaded, the manual command can bootstrap from Obsidian's existing cache. It checks cache identity, file timestamp and size, and whether a modification occurred during the read. Modified notes instead wait for paired metadata. If matching metadata is not ready, the command waits briefly and then asks you to retry rather than using offsets against different text.
+## Contributing
 
-An open source editor is changed with one bounded transaction, preserving undo history. The cursor and selection follow their original task or note text through sorting and routing, including nested content and duplicate task names. When the cursor moves, the editor scrolls to keep it visible. If any open source editor for the file differs from the metadata snapshot, tidying skips that edit. For files without a source editor, including Reading view, `vault.process` checks that the current text still matches before writing. A concurrent edit or newly opened source editor causes the write to be skipped. Automatic failures do not show repeated notices; use the manual command to see configuration or processing errors.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, local Obsidian testing, implementation details, and the release process.
 
-Keep normal backups or version history: routing changes the Markdown file, and undo is available through the editor only when an editor transaction was used.
+## Example: a watch list
 
-## Development
+A small watch list keeps movies and series in the right section based on their checkbox state:
 
-```sh
-bun install
-bun run dev          # rebuild main.js on changes, with an inline source map
-bun run build        # produce a minified main.js for release
-bun test             # Bun's native test runner
-bun run check        # type-check source and tests
-bun run lint         # strict oxlint
-bun run format:check # oxfmt (bun run format to apply fixes)
+```markdown
+---
+tidy-list:
+  - "## Watching"
+  - "[/]"
+  - "## Next Up"
+  - "[>]"
+  - "## To Watch"
+  - "[ ]"
+  - "## Completed"
+  - "[x]"
+  - "[X]"
+  - "## Skipped"
+  - "[-]"
+---
+
+# Watch
+
+## Watching
+
+- [/] Blade Runner 2099
+- [/] Person of Interest
+
+## Next Up
+
+- [>] Neuromancer
+
+## To Watch
+
+- [ ] Firefly
+- [ ] Silo
+
+## Completed
+
+- [x] Andor
+
+## Skipped
 ```
 
-The sorting engine is independent of Obsidian runtime code and consumes metadata from the matching Markdown snapshot. Tests use `bun:test`.
-
-Bun is required for development, not for running the plugin. The build outputs a CommonJS `main.js`; Obsidian provides the `obsidian` module at runtime.
-
-For local installation, copy `main.js` and `manifest.json` to `<vault>/.obsidian/plugins/tidy-list/`, then enable **Tidy List**. After copying a rebuild, reload the plugin in Obsidian. Watch mode rebuilds the checkout only; it does not deploy or reload it.
+Change a checkbox to `[/]` when you start watching, `[>]` to put it next up, `[x]` when finished, or `[-]` to skip it. Tidy List moves the item to the matching section. Unticking a completed item moves it back to **To Watch**. Items with the same sort keys keep their manual order.

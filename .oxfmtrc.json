@@ -4,5 +4,11 @@
   "printWidth": 100,
   "trailingComma": "es5",
   "sortPackageJson": false,
-  "ignorePatterns": ["main.js", "bun.lock", "tests/fixtures/obsidian/*.md"]
+  "ignorePatterns": [
+    "main.js",
+    "bun.lock",
+    "tests/fixtures/obsidian/*.md",
+    "CHANGELOG.md",
+    ".github/release-please-manifest.json"
+  ]
 }

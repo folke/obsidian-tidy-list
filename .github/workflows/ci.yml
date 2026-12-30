@@ -1,0 +1,144 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing release tag to rebuild and re-upload (leave empty to only run CI)
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.event_name != 'workflow_dispatch' || inputs.release_tag == ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.5.0"
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - run: bun run check
+      - run: bun run lint
+      - run: bun run format:check
+      - run: bun test
+      - run: bun run build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tidy-list
+          path: |
+            main.js
+            manifest.json
+          if-no-files-found: error
+
+  release:
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: release-please
+      cancel-in-progress: false
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - name: Update release PR or publish merged release
+        id: release
+        uses: googleapis/release-please-action@v5
+        with:
+          token: ${{ github.token }}
+          config-file: .github/release-please-config.json
+          manifest-file: .github/release-please-manifest.json
+          target-branch: main
+
+  release-build:
+    needs: release
+    if: >-
+      !cancelled() &&
+      (needs.release.outputs.release_created == 'true' ||
+       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.release_tag != ''))
+    runs-on: ubuntu-latest
+    outputs:
+      tag_name: ${{ steps.release-ref.outputs.tag_name }}
+      sha: ${{ steps.release-ref.outputs.sha }}
+    env:
+      RELEASE_TAG: ${{ needs.release.outputs.tag_name || inputs.release_tag }}
+    steps:
+      - name: Resolve published release to an immutable commit
+        id: release-ref
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          if [[ ! "$RELEASE_TAG" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Obsidian release tags must be plain x.y.z versions."
+            exit 1
+          fi
+          gh release view "$RELEASE_TAG" --json tagName
+          release_sha=$(gh api "repos/$GH_REPO/commits/$RELEASE_TAG" --jq .sha)
+          echo "sha=$release_sha" >> "$GITHUB_OUTPUT"
+          echo "tag_name=$RELEASE_TAG" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.release-ref.outputs.sha }}
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.5.0"
+      - name: Check release tag matches the plugin manifest
+        run: test "$(jq -r .version manifest.json)" = "$RELEASE_TAG"
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - run: bun run check
+      - run: bun run lint
+      - run: bun test
+      - run: bun run build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tidy-list-release
+          path: |
+            main.js
+            manifest.json
+          if-no-files-found: error
+
+  publish:
+    needs: release-build
+    if: ${{ !cancelled() && needs.release-build.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: release-asset-${{ needs.release-build.outputs.tag_name }}
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RELEASE_TAG: ${{ needs.release-build.outputs.tag_name }}
+      BUILD_SHA: ${{ needs.release-build.outputs.sha }}
+    steps:
+      - name: Check release matches the verified build
+        shell: bash
+        run: |
+          gh release view "$RELEASE_TAG" --json tagName
+          release_sha=$(gh api "repos/$GH_REPO/commits/$RELEASE_TAG" --jq .sha)
+          if [[ "$release_sha" != "$BUILD_SHA" ]]; then
+            echo "::error::Release $RELEASE_TAG no longer points to the verified commit."
+            exit 1
+          fi
+      - uses: actions/download-artifact@v8
+        with:
+          name: tidy-list-release
+      - name: Attach installable files to the release
+        run: gh release upload "$RELEASE_TAG" main.js manifest.json --clobber
